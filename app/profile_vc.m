@@ -387,7 +387,7 @@ typedef enum {
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
         if (!cell) cell = [[[PKReadableCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier] autorelease];
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
-        cell.backgroundColor = PKCardColor();
+        PKFillCell(cell, PKCardColor());
         cell.textLabel.numberOfLines = 0;
         cell.textLabel.font = PKFont(PKFontWeightRegular, 15);
         cell.textLabel.textColor = PKTextColor();
@@ -400,7 +400,7 @@ typedef enum {
     if (!cell) cell = [[[PKReadableCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier] autorelease];
     PKProfileRow row = (PKProfileRow)[[_rows objectAtIndex:(NSUInteger)indexPath.row] intValue];
     cell.selectionStyle = UITableViewCellSelectionStyleGray;
-    cell.backgroundColor = PKCardColor();
+    PKFillCell(cell, PKCardColor());
     cell.textLabel.numberOfLines = 1;
     cell.textLabel.font = PKFont(PKFontWeightMedium, 16);
     cell.textLabel.textColor = row == PKProfileRowSignOut ? PKDangerColor() : PKTextColor();

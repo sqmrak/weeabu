@@ -194,7 +194,7 @@ static NSString *PKLinkTitle(NSString *url) {
     _loadLabel.hidden = YES;
     _loadLabel.textColor = PKMutedColor();
     _playBadge.hidden = !video;
-    self.backgroundColor = PKCardColor();
+    PKFillCell(self, PKCardColor());
     _mediaView.backgroundColor = PKMediaWellColor();
     _spinner.activityIndicatorViewStyle = PKSpinnerStyle();
     if (url.length) {
@@ -293,7 +293,7 @@ static CGFloat PKStoryTextHeight(NSString *text, NSArray *links, CGFloat tableWi
 }
 - (void)setText:(NSString *)text links:(NSArray *)links {
     NSUInteger index;
-    self.backgroundColor = PKCardColor();
+    PKFillCell(self, PKCardColor());
     _body.textColor = PKTextColor();
     _body.text = text;
     [_urls release];
@@ -661,7 +661,7 @@ static CGFloat PKCommentRowHeight(PKComment *comment, CGFloat tableWidth, BOOL s
     [_collapseOwnerID release]; _collapseOwnerID = [foldOwnerID copy];
     [_replyToAuthor release]; _replyToAuthor = [replyToAuthor copy];
     [_quoteText release]; _quoteText = [quote copy];
-    self.backgroundColor = PKCardColor();
+    PKFillCell(self, PKCardColor());
     _avatar.backgroundColor = PKControlColor();
     _avatar.image = nil;
     [_representedAvatarURL release]; _representedAvatarURL = [comment.avatarURL copy];
@@ -1514,7 +1514,7 @@ static const NSInteger kLongBranchComments = 4;
         if ((NSUInteger)indexPath.row == _blocks.count) {
             UITableViewCell *actionsCell = [[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil] autorelease];
             actionsCell.selectionStyle = UITableViewCellSelectionStyleNone;
-            actionsCell.backgroundColor = PKCardColor();
+            PKFillCell(actionsCell, PKCardColor());
             [actionsCell.contentView addSubview:_actions];
             return actionsCell;
         }
@@ -1539,7 +1539,7 @@ static const NSInteger kLongBranchComments = 4;
     PKComment *comment = [_visibleComments objectAtIndex:indexPath.row];
     [cell setComment:comment hiddenReplies:[self hiddenRepliesOfComment:comment] foldOwnerID:[self foldOwnerForVisibleRow:indexPath.row]
        replyToAuthor:[self parentOfComment:comment].author quote:[self quoteForComment:comment] delegate:self];
-    if (_markedCommentID.length && [comment.commentID isEqualToString:_markedCommentID]) cell.backgroundColor = PKControlColor();
+    if (_markedCommentID.length && [comment.commentID isEqualToString:_markedCommentID]) PKFillCell(cell, PKControlColor());
     return cell;
 }
 

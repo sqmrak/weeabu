@@ -111,7 +111,7 @@
 }
 
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath {
-    cell.backgroundColor = PKCardColor();
+    PKFillCell(cell, PKCardColor());
     cell.textLabel.font = PKFont(PKFontWeightRegular, 16.0f);
     cell.textLabel.textColor = PKTextColor();
     cell.detailTextLabel.font = PKFont(PKFontWeightRegular, 12.0f);

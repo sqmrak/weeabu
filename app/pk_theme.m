@@ -307,6 +307,16 @@ void PKStyleTable(UITableView *tableView) {
     tableView.separatorColor = PKSeparatorColor();
     if (PKRespondsTo(tableView, @selector(setSectionIndexBackgroundColor:)))
         PKSetColor(tableView, @selector(setSectionIndexBackgroundColor:), [UIColor clearColor]);
+    /* a plain table rules empty rows under short content across the whole width */
+    if (!tableView.tableFooterView) tableView.tableFooterView = [[[UIView alloc] initWithFrame:CGRectZero] autorelease];
+}
+
+void PKFillCell(UITableViewCell *cell, UIColor *color) {
+    if (!cell.backgroundView) cell.backgroundView = [[[UIView alloc] initWithFrame:CGRectZero] autorelease];
+    cell.backgroundView.backgroundColor = color;
+    cell.backgroundColor = color;
+    cell.textLabel.backgroundColor = [UIColor clearColor];
+    cell.detailTextLabel.backgroundColor = [UIColor clearColor];
 }
 
 UILabel *PKLabel(CGFloat size, UIColor *color, BOOL bold) {

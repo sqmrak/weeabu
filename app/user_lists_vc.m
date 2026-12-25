@@ -42,7 +42,7 @@
     self.detailTextLabel.frame = sub;
 }
 - (void)setTitle:(NSString *)title subtitle:(NSString *)subtitle imageURL:(NSString *)imageURL round:(BOOL)round {
-    self.backgroundColor = PKCardColor();
+    PKFillCell(self, PKCardColor());
     self.textLabel.font = PKFont(PKFontWeightMedium, 15);
     self.textLabel.textColor = PKTextColor();
     self.textLabel.text = title;
@@ -327,7 +327,7 @@ static CGFloat PKTextHeight(NSString *text, UIFont *font, CGFloat width, NSInteg
     return MAX(56.0f, height + 12.0f);
 }
 - (void)setTop:(NSString *)top reply:(NSString *)reply body:(NSString *)body meta:(NSString *)meta fresh:(BOOL)fresh {
-    self.backgroundColor = PKCardColor();
+    PKFillCell(self, PKCardColor());
     _top.text = top; _top.textColor = PKMutedColor();
     _reply.text = reply; _reply.textColor = PKMutedColor();
     _body.text = body; _body.textColor = PKTextColor();

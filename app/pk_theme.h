@@ -62,4 +62,6 @@ CGFloat PKCardCornerRadius(CGFloat width);
 UIColor *PKSectionTitleColor(void);
 UIView *PKSectionHeader(NSString *title, CGFloat width, CGFloat height);
 void PKStyleTable(UITableView *tableView);
+/* cells filled in cellForRow showed the table color on ios 6, a background view keeps the fill */
+void PKFillCell(UITableViewCell *cell, UIColor *color);
 UILabel *PKLabel(CGFloat size, UIColor *color, BOOL bold);

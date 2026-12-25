@@ -182,7 +182,7 @@ static NSNumber *PKSettingsUserID(id value) {
     static NSString *identifier = @"content-setting";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:identifier];
     if (!cell) cell = [[[PKReadableCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier] autorelease];
-    cell.backgroundColor = PKCardColor();
+    PKFillCell(cell, PKCardColor());
     cell.textLabel.font = PKFont(PKFontWeightRegular, 15);
     cell.textLabel.textColor = PKTextColor();
     cell.detailTextLabel.font = PKFont(PKFontWeightRegular, 14);
