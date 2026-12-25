@@ -11,13 +11,14 @@ include = ["tests/tests.toml"]
 
 [vars]
 TC = "${PK_TC:-${MEOW_TC}}"
-SDK_V7 = "${PK_SDK_V7:-${MEOW_SDK_ARMV7}}"
+# the defaults are the dev workspace, two levels up; the variables point anywhere else
+SDK_V7 = "${PK_SDK_V7:-${root}/../../tools/theos/sdks/iPhoneOS8.1.sdk}"
 SDK_V64 = "${PK_SDK_V64:-${MEOW_SDK_ARM64}}"
 # ios 5 needs the crt1.3.1.o start file, ld64 picks it by name only with the default start files
 CRT_V7 = "${PK_CRT_V7:-${SDK_V7}/usr/lib/crt1.3.1.o}"
 # the oldest sdk that still compiles this app is 6.1, compiling against it catches a call to an api
 # the ios 5 deployment target lacks. `meow build check-compat` runs that gate
-SDK_COMPAT = "${PK_SDK_COMPAT:-}"
+SDK_COMPAT = "${PK_SDK_COMPAT:-${root}/../../tools/sdks-armv7}"
 
 [slice.armv7]
 cc = "${TC}/clang"

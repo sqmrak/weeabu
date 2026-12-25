@@ -41,7 +41,7 @@ meow build deb      # tests, both slices, release checks, weeabu-v<version>.deb
 meow build ipa      # Weeabu-v<version>.ipa
 ```
 
-the armv7 slice needs an sdk with `usr/lib/crt1.3.1.o`, 8.1 has it and 10.3 does not. overrides:
+the armv7 slice needs an sdk with `usr/lib/crt1.3.1.o`, 8.1 has it and 10.3 does not. it defaults to `tools/theos/sdks` two levels up. overrides:
 
 - `PK_TC`: toolchain bin directory
 - `PK_SDK_V7`, `PK_SDK_V64`: sdk per slice
