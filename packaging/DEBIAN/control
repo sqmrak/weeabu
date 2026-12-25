@@ -1,6 +1,6 @@
 Package: ru.sqmrak.weeabu
 Name: Weeabu
-Version: 1.0.0-stable
+Version: 1.1.0-stable
 Architecture: iphoneos-arm
 Description: native pikabu client for iOS 5+ (armv7 + arm64)
 Maintainer: sqmrak

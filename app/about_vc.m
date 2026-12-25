@@ -50,7 +50,7 @@ static NSString *AboutSlice(void) {
 
 static NSString *AboutVersion(void) {
     NSString *version = [[[NSBundle mainBundle] infoDictionary] objectForKey:@"GKReleaseVersion"];
-    return [version length] ? version : @"1.0.0";
+    return [version length] ? version : @"1.1.0";
 }
 
 /* only the first row rounds its top and only the last its bottom */
