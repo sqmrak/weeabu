@@ -254,13 +254,11 @@ void PKPresentPostMedia(UIViewController *presenter, PKPost *post) {
 - (id)initWithFrame:(CGRect)frame {
     if ((self = [super initWithFrame:frame])) {
         self.userInteractionEnabled = NO;
+        self.opaque = NO;
+        self.backgroundColor = [UIColor clearColor];
+        self.contentMode = UIViewContentModeRedraw;
     }
     return self;
-}
-/* half of whatever height the layout gives, so the ends stay round */
-- (void)layoutSubviews {
-    [super layoutSubviews];
-    self.layer.cornerRadius = self.bounds.size.height / 2.0f;
 }
 - (void)setLeading:(UIImage *)leading text:(NSString *)text trailing:(UIImage *)trailing ink:(UIColor *)ink {
     [_leading release]; _leading = [leading retain];
@@ -272,6 +270,9 @@ void PKPresentPostMedia(UIViewController *presenter, PKPost *post) {
 - (void)drawRect:(CGRect)rect {
     (void)rect;
     CGFloat height = self.bounds.size.height;
+    /* a layer corner radius does not clip what drawRect paints, the pill came out square on ios 6 */
+    [PKControlColor() setFill];
+    [[UIBezierPath bezierPathWithRoundedRect:self.bounds cornerRadius:height / 2.0f] fill];
     CGFloat x = _trailing ? 8.0f : 10.0f;
     if (_leading) {
         [_leading drawInRect:CGRectMake(x, floorf((height - 18.0f) / 2.0f), 18.0f, 18.0f)];
@@ -476,10 +477,29 @@ void PKPresentPostMedia(UIViewController *presenter, PKPost *post) {
         PKLoadImage(requestedURL, ^(UIImage *image) {
             if (![requestedURL isEqualToString:_representedURL]) return;
             _preview.image = image;
+            [self fitPreviewToImage:image];
         });
     }
     [self applyTheme];
     [self setNeedsLayout];
+}
+
+/* a post without media dimensions, or with wrong ones, left bars above and below the picture */
+- (void)fitPreviewToImage:(UIImage *)image {
+    CGSize size = image.size;
+    if (size.width <= 0 || size.height <= 0) return;
+    if (_post.imageWidth > 0 && _post.imageHeight > 0 &&
+        fabs(_post.imageWidth * size.height - _post.imageHeight * size.width) <= 0.01 * _post.imageWidth * size.height) return;
+    _post.imageWidth = size.width;
+    _post.imageHeight = size.height;
+    /* a cached picture arrives inside cellForRow, where the table cannot be updated */
+    dispatch_async(dispatch_get_main_queue(), ^{
+        UIView *view = self.superview;
+        while (view && ![view isKindOfClass:[UITableView class]]) view = view.superview;
+        [(UITableView *)view beginUpdates];
+        [(UITableView *)view endUpdates];
+        [self setNeedsLayout];
+    });
 }
 
 - (BOOL)isExpanded { return _expanded; }
@@ -529,8 +549,6 @@ void PKPresentPostMedia(UIViewController *presenter, PKPost *post) {
         _chips[index].layer.borderColor = PKHairlineColor().CGColor;
         [_chips[index] setTitleColor:muted forState:UIControlStateNormal];
     }
-    _ratingPill.backgroundColor = PKControlColor();
-    _commentPill.backgroundColor = PKControlColor();
     [_ratingPill setLeading:PKIcon(PKIconArrowUp, 18.0f, muted) text:(_post.scoreKnown ? PKCompactScore(_post.score) : @"…")
                    trailing:PKIcon(PKIconArrowDown, 18.0f, muted) ink:(_post.scoreKnown && _post.score < 0 ? PKDangerColor() : PKTextColor())];
     [_commentPill setLeading:PKIcon(PKIconComment, 18.0f, muted)
