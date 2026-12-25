@@ -173,13 +173,12 @@ preset = "ios"
 sizes = { "Icon-master.png" = 512 }
 
 # an /Applications icon gets no corner mask from ios 6 and earlier, so every size carries its own
-# rounded corners and the gloss
+# rounded corners
 [icons.deb]
 master = "app/icons/weeabu.png"
 out = "resources/deb-icons"
 preset = "ios"
 round = 0.18
-overlay = "resources/icon-gloss.png"
 
 [image.mascot]
 from = "app/icons/source/weeabu-mascot.png"

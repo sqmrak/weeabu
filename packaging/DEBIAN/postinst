@@ -5,6 +5,9 @@ set -e
 APP=/Applications/Weeabu.app
 [ -d "$APP" ] || exit 0
 
+# springboard keeps the glossy bitmap of 1.0.0, the file list in the plist did not change
+rm -f /var/mobile/Library/Caches/com.apple.IconsCache/ru.sqmrak.weeabu* 2>/dev/null || true
+
 if [ -x /usr/bin/uicache ]; then
     if [ -f /var/mobile/Library/Caches/com.apple.mobile.installation.plist ] && [ -x /bin/su ]; then
         /bin/su - mobile -c /usr/bin/uicache
